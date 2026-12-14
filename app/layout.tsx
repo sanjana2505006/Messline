@@ -1,8 +1,10 @@
+
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { signOut } from "./actions";
+import NavLink from "./nav-link";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -12,7 +14,11 @@ export const metadata: Metadata = {
   description: "Mess food booking. Plates go down when someone books.",
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const user = await getCurrentUser();
 
   return (
@@ -20,54 +26,48 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className={`${inter.className} flex min-h-screen flex-col`}>
         <header className="border-b border-neutral-200 bg-white">
           <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-3">
+            {/* Messline Logo */}
             <Link href="/" className="font-semibold">
               Messline
             </Link>
+
             <div className="flex items-center gap-3 text-sm">
               {user ? (
                 <>
                   <span>
                     Signed in as {user.name} ({user.role.toLowerCase()})
                   </span>
+
+                  {/* Student Navigation */}
                   {user.role === "STUDENT" && (
                     <>
-                      <Link href="/schedule" className="underline">
-                        Schedule
-                      </Link>
-                      <Link href="/bookings" className="underline">
-                        My bookings
-                      </Link>
-                      <Link href="/complaints" className="underline">
-                        Complaints
-                      </Link>
+                      <NavLink href="/schedule">Schedule</NavLink>
+                      <NavLink href="/bookings">My bookings</NavLink>
+                      <NavLink href="/complaints">Complaints</NavLink>
                     </>
                   )}
+
+                  {/* Kitchen Navigation */}
                   {user.role === "KITCHEN" && (
                     <>
-                      <Link href="/kitchen" className="underline">
-                        Kitchen
-                      </Link>
-                      <Link href="/kitchen/bookings" className="underline">
-                        Bookings
-                      </Link>
-                      <Link href="/kitchen/reports" className="underline">
-                        Reports
-                      </Link>
-                      <Link href="/kitchen/prep" className="underline">
-                        Prep
-                      </Link>
+                      <NavLink href="/kitchen">Kitchen</NavLink>
+                      <NavLink href="/kitchen/bookings">Bookings</NavLink>
+                      <NavLink href="/kitchen/reports">Reports</NavLink>
+                      <NavLink href="/kitchen/prep">Prep</NavLink>
                     </>
                   )}
+
+                  {/* Secretary Navigation */}
                   {user.role === "SECRETARY" && (
                     <>
-                      <Link href="/secretary/complaints" className="underline">
+                      <NavLink href="/secretary/complaints">
                         Complaints
-                      </Link>
-                      <Link href="/kitchen/reports" className="underline">
-                        Reports
-                      </Link>
+                      </NavLink>
+                      <NavLink href="/kitchen/reports">Reports</NavLink>
                     </>
                   )}
+
+                  {/* Sign Out */}
                   <form action={signOut}>
                     <button type="submit" className="underline">
                       Sign out
@@ -75,14 +75,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   </form>
                 </>
               ) : (
-                <Link href="/login" className="underline">
-                  Sign in
-                </Link>
+                <NavLink href="/login">Sign in</NavLink>
               )}
             </div>
           </div>
         </header>
+
         <div className="flex-1">{children}</div>
+
+        {/* Footer - unchanged */}
         <footer className="mt-auto border-t border-neutral-200 py-4 text-xs text-neutral-500">
           <div className="mx-auto flex max-w-3xl items-center gap-4 px-6">
             <a
@@ -93,6 +94,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             >
               GitHub
             </a>
+
             <a
               href="https://github.com/sanjana2505006/Messline/blob/main/docs/rules.md"
               target="_blank"
@@ -101,6 +103,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             >
               Rules
             </a>
+
             <a
               href="https://github.com/sanjana2505006/Messline/blob/main/CONTRIBUTING.md"
               target="_blank"
