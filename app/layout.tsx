@@ -37,6 +37,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                       <Link href="/schedule" className="text-neutral-600 hover:text-neutral-900">
                         Schedule
                       </Link>
+                      <Link href="/student/rebates" className="text-neutral-600 hover:text-neutral-900">
+                        Rebates
+                      </Link>
                       <Link href="/bookings" className="text-neutral-600 hover:text-neutral-900">
                         My bookings
                       </Link>
@@ -63,6 +66,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   )}
                   {user.role === "SECRETARY" && (
                     <>
+                      <Link href="/secretary/rebates" className="text-neutral-600 hover:text-neutral-900">
+                        Rebates
+                      </Link>
                       <Link href="/secretary/complaints" className="text-neutral-600 hover:text-neutral-900">
                         Complaints
                       </Link>
