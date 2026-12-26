@@ -130,7 +130,7 @@ export default async function Home({
     <main className="mx-auto max-w-3xl px-6 py-10">
       <h1 className="text-2xl font-semibold">Messline</h1>
       <p className="mt-2 text-sm leading-6 text-neutral-700">
-        Sign-in, ratings, bookings, and complaints work. Take a task from an issue.
+        Book your mess meals before the cutoff. Plates go down as people book.
       </p>
 
       {message &&

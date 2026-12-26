@@ -208,7 +208,7 @@ export default async function KitchenPage({
         </div>
       )}
 
-      <section className="mt-8 rounded border border-neutral-200 p-6">
+      <section className="mt-8 rounded-lg border border-neutral-200 bg-white p-6 shadow-sm">
         <h2 className="text-lg font-medium">Create a Service</h2>
         <p className="mt-1 text-xs text-neutral-500">
           Set meal, date, cutoff time, and plate counts. Dishes left empty will not
@@ -306,7 +306,7 @@ export default async function KitchenPage({
             {upcomingServices.map((service) => (
               <div
                 key={service.id}
-                className="rounded border border-neutral-200 p-4"
+                className="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-100 pb-3">
                   <div>

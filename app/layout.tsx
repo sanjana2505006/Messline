@@ -19,66 +19,69 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en">
       <body className={`${inter.className} flex min-h-screen flex-col`}>
         <header className="border-b border-neutral-200 bg-white">
-          <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-3">
+          <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between px-6 py-3">
             <Link href="/" className="font-semibold">
               Messline
             </Link>
-            <div className="flex items-center gap-3 text-sm">
+            <div className="flex flex-wrap items-center gap-3 gap-y-2 text-sm">
               {user ? (
                 <>
-                  <span>
-                    Signed in as {user.name} ({user.role.toLowerCase()})
+                  <span className="flex items-center gap-2">
+                    {user.name}
+                    <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-xs text-neutral-600">
+                      {user.role.toLowerCase()}
+                    </span>
                   </span>
                   {user.role === "STUDENT" && (
                     <>
-                      <Link href="/schedule" className="underline">
+                      <Link href="/schedule" className="text-neutral-600 hover:text-neutral-900">
                         Schedule
                       </Link>
-                      <Link href="/bookings" className="underline">
+                      <Link href="/bookings" className="text-neutral-600 hover:text-neutral-900">
                         My bookings
                       </Link>
-                      <Link href="/complaints" className="underline">
+                      <Link href="/complaints" className="text-neutral-600 hover:text-neutral-900">
                         Complaints
                       </Link>
                     </>
                   )}
                   {user.role === "KITCHEN" && (
                     <>
-                      <Link href="/kitchen" className="underline">
+                      <Link href="/kitchen" className="text-neutral-600 hover:text-neutral-900">
                         Kitchen
                       </Link>
-                      <Link href="/kitchen/weekly" className="underline">
+                      <Link href="/kitchen/weekly" className="text-neutral-600 hover:text-neutral-900">
                         Weekly
                       </Link>
-                      <Link href="/kitchen/bookings" className="underline">
+                      <Link href="/kitchen/bookings" className="text-neutral-600 hover:text-neutral-900">
                         Bookings
                       </Link>
-                      <Link href="/kitchen/reports" className="underline">
+                      <Link href="/kitchen/reports" className="text-neutral-600 hover:text-neutral-900">
                         Reports
                       </Link>
-                      <Link href="/kitchen/prep" className="underline">
+                      <Link href="/kitchen/prep" className="text-neutral-600 hover:text-neutral-900">
                         Prep
                       </Link>
                     </>
                   )}
                   {user.role === "SECRETARY" && (
                     <>
-                      <Link href="/secretary/complaints" className="underline">
+                      <Link href="/secretary/complaints" className="text-neutral-600 hover:text-neutral-900">
                         Complaints
                       </Link>
-                      <Link href="/kitchen/reports" className="underline">
+                      <Link href="/kitchen/reports" className="text-neutral-600 hover:text-neutral-900">
                         Reports
                       </Link>
                     </>
                   )}
                   <form action={signOut}>
-                    <button type="submit" className="underline">
+                    <button type="submit" className="text-neutral-600 hover:text-neutral-900">
                       Sign out
                     </button>
                   </form>
                 </>
               ) : (
-                <Link href="/login" className="underline">
+                <Link href="/login" className="text-neutral-600 hover:text-neutral-900">
                   Sign in
                 </Link>
               )}
