@@ -17,8 +17,13 @@ function calendarDate(offsetDays: number) {
 }
 
 async function main() {
-  // AttendanceCorrection is append-only (row-level DELETE trigger); truncate before clearing bookings/users.
-  await prisma.$executeRawUnsafe(`TRUNCATE TABLE "AttendanceCorrection" CASCADE`);
+  // AttendanceCorrection, RebateLedger, and RebateAudit have BEFORE DELETE immutability triggers;
+  // TRUNCATE resets them during seed without firing row-level triggers.
+  await prisma.$executeRawUnsafe(
+    `TRUNCATE TABLE "AttendanceCorrection", "RebateAudit", "RebateLedger" CASCADE`,
+  );
+  await prisma.absenceRebate.deleteMany();
+  await prisma.rebatePolicy.deleteMany();
   await prisma.review.deleteMany();
   await prisma.complaint.deleteMany();
   await prisma.booking.deleteMany();
